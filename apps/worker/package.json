@@ -1,0 +1,26 @@
+{
+  "name": "cbookshelf-worker",
+  "version": "1.0.0",
+  "description": "PDF プレビュー抽出 + Embedding バッチ Worker",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "oracledb": "^6.4.0",
+    "@oci/oci-common": "^2.94.0",
+    "axios": "^1.7.2",
+    "winston": "^3.13.0",
+    "dotenv": "^16.4.5",
+    "sharp": "^0.33.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.4.5",
+    "ts-node": "^10.9.2"
+  }
+}

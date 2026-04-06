@@ -1,0 +1,48 @@
+# ============================================================
+# terraform.tfvars.example
+# cp して terraform.tfvars にリネームして使用
+# ============================================================
+# ⚠️  terraform.tfvars は .gitignore に追加し、リポジトリにコミットしない
+
+# ── OCI 認証情報 ─────────────────────────────────────────────
+tenancy_ocid     = "ocid1.tenancy.oc1..xxxxxxxxxxxx"
+user_ocid        = "ocid1.user.oc1..xxxxxxxxxxxx"
+fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+private_key_path = "~/.oci/oci_api_key.pem"
+region           = "ap-tokyo-1"
+compartment_ocid = "ocid1.compartment.oc1..xxxxxxxxxxxx"
+
+# ── プロジェクト設定 ─────────────────────────────────────────
+project = "cbookshelf"
+env     = "prod"
+
+# ── ネットワーク ─────────────────────────────────────────────
+vcn_cidr            = "10.0.0.0/16"
+subnet_public_cidr  = "10.0.1.0/24"
+subnet_private_cidr = "10.0.2.0/24"
+
+# ── Autonomous DB ────────────────────────────────────────────
+# adb_admin_password は TF_VAR_adb_admin_password 環境変数で渡す
+adb_ecpu_count = 2
+adb_storage_tb = 1
+
+# ── Container Instances ──────────────────────────────────────
+container_ocpus      = 2
+container_memory_gb  = 4
+
+# OCIR イメージ URI（例: nrt.ocir.io/<namespace>/<repo>:<tag>）
+bff_image    = "nrt.ocir.io/xxxxxxxxxxxx/cbookshelf/bff:latest"
+api_image    = "nrt.ocir.io/xxxxxxxxxxxx/cbookshelf/api:latest"
+worker_image = "nrt.ocir.io/xxxxxxxxxxxx/cbookshelf/worker:latest"
+
+# ── Object Storage ───────────────────────────────────────────
+bucket_pdf_name     = "cbookshelf-pdf"
+bucket_preview_name = "cbookshelf-preview"
+bucket_cover_name   = "cbookshelf-cover"
+
+# ── Auth0 ────────────────────────────────────────────────────
+auth0_domain   = "your-tenant.auth0.com"
+auth0_audience = "https://api.cbookshelf.example.com"
+
+# ── Stripe ───────────────────────────────────────────────────
+# stripe_webhook_secret は TF_VAR_stripe_webhook_secret 環境変数で渡す
